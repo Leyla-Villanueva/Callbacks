@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplicaciones con Callbacks</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+      border: none;
+      border-radius: 12px;
+      background: #fff;
+    }
+    h2 {
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background-color: #2c3e50;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #1a252f;
+    }
+    #resultado h4 {
+      color: #2c3e50;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+    #resultado p {
+      margin: 0;
+      padding: 4px 0;
+      border-bottom: 1px solid #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card p-4 shadow col-md-5">
+      <h2 class="text-center mb-4">Multiplicaciones con Callbacks</h2>
+      
+      <!-- FORMULARIO -->
+      <form id="formulario">
+        <div class="mb-3">
+          <label for="numero" class="form-label fw-semibold">Ingresa un número</label>
+          <input type="number" id="numero" class="form-control" min="0" max="25" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Calcular</button>
+      </form>
+
+      <!-- RESULTADOS -->
+      <div id="resultado" class="mt-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // Selección de elementos del DOM
+    const formulario = document.getElementById('formulario');
+    const inputNumero = document.getElementById('numero');
+    const divResultado = document.getElementById('resultado');
+
+    // Función con callback para realizar multiplicaciones
+    function multiplicar(numero, callback) {
+      // Simulamos asincronía con setTimeout
+      setTimeout(() => {
+        let resultados = [];
+        for (let i = 1; i <= numero; i++) {
+          resultados.push(`${numero} x ${i} = ${numero * i}`);
+        }
+        callback(resultados); // Ejecutamos el callback con los resultados
+      }, 500);
+    }
+
+    // Evento submit del formulario
+    formulario.addEventListener('submit', function (e) {
+      e.preventDefault(); 
+      divResultado.innerHTML = ""; 
+
+      const numero = parseInt(inputNumero.value);
+
+      multiplicar(numero, function (resultadoFinal) {
+        divResultado.innerHTML = "<h4>Resultados:</h4>";
+        resultadoFinal.forEach(linea => {
+          divResultado.innerHTML += `<p>${linea}</p>`;
+        });
+      });
+    });
+    /*
+      - Callbacks = función pasada como parámetro para ejecutarse después.
+      - Diferencia con Promesas:
+         Callbacks pueden encadenarse y crear código difícil de leer ("callback hell").
+         Promesas y async/await hacen el código más ordenado.
+    */
+  </script>
+
+</body>
+</html>
